@@ -4,6 +4,10 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.function.Supplier;
 
+import javax.swing.*;
+import java.awt.*;
+import java.util.function.Supplier;
+
 /**
  * Ventana principal. Muestra el menú con 4 botones y, al pulsar uno,
  * cambia el contenido de la ventana por el juego elegido.
@@ -25,20 +29,20 @@ public class MenuPrincipal extends JFrame {
 
     private JPanel crearPanelMenu() {
         JPanel panel = new JPanel(new BorderLayout(0, 20));
-        panel.setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
+        panel.setBorder(BorderFactory.createEmptyBorder(200, 200, 200, 200));
         panel.setBackground(new Color(30, 30, 46));
 
-        JLabel titulo = new JLabel("ARCADE JAVA", SwingConstants.CENTER);
-        titulo.setFont(new Font("SansSerif", Font.BOLD, 36));
+        JLabel titulo = new JLabel("ARCADE JAVA - 2 JUGADORES", SwingConstants.CENTER);
+        titulo.setFont(new Font("SansSerif", Font.BOLD, 30));
         titulo.setForeground(Color.WHITE);
         panel.add(titulo, BorderLayout.NORTH);
 
         JPanel rejilla = new JPanel(new GridLayout(2, 2, 15, 15));
         rejilla.setOpaque(false);
-        rejilla.add(crearBoton("Snake", "Come y crece sin chocar", SnakePanel::new, new Color(76, 175, 80)));
-        rejilla.add(crearBoton("Breakout", "Rompe todos los ladrillos", BreakoutPanel::new, new Color(66, 133, 244)));
-        rejilla.add(crearBoton("Memory", "Encuentra las parejas", MemoryPanel::new, new Color(255, 167, 38)));
-        rejilla.add(crearBoton("Buscaminas", "Despeja sin pisar una mina", BuscaminasPanel::new, new Color(229, 91, 91)));
+        rejilla.add(crearBoton("Tanques", "WASD+F contra flechas+L", TanquesPanel::new, new Color(66, 133, 244)));
+        rejilla.add(crearBoton("Snake Duelo", "WASD contra flechas", SnakePanel::new, new Color(76, 175, 80)));
+        rejilla.add(crearBoton("Conecta Panel", "Por turnos con el ratón", Conecta4Panel::new, new Color(229, 91, 91)));
+        rejilla.add(crearBoton("Memory", "Parejas por turnos", MemoryPanel::new, new Color(255, 167, 38)));
         panel.add(rejilla, BorderLayout.CENTER);
         return panel;
     }
@@ -52,7 +56,7 @@ public class MenuPrincipal extends JFrame {
         boton.setForeground(Color.WHITE);
         boton.setOpaque(true);
         boton.setFocusPainted(false);
-        boton.addActionListener(e -> mostrarJuego(fabrica.get()));
+        boton.addActionListener(e -> mostrarJuego(fabrica.get()));                                                                                          
         return boton;
     }
 
